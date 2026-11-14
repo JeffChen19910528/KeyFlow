@@ -1,0 +1,18 @@
+{
+  "intro": "Letters, words, sentences, paragraphs and timed tests with live feedback and finger guidance.",
+  "fingerGuide": {
+    "title": "Finger guide",
+    "description": "Colored key borders show which finger presses which key. Keep index fingers on the F and J bumps.",
+    "fingers": {
+      "Left pinky": "Left pinky",
+      "Left ring": "Left ring",
+      "Left middle": "Left middle",
+      "Left index": "Left index",
+      "Right index": "Right index",
+      "Right middle": "Right middle",
+      "Right ring": "Right ring",
+      "Right pinky": "Right pinky",
+      "Thumbs": "Thumbs"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Learning Courses",
+  "subtitle": "Each input method has Beginner → Advanced lessons. Pass a lesson's accuracy requirement to unlock the next one.",
+  "details": "Details",
+  "start": "Start",
+  "practiceAgain": "Practice again",
+  "locked": "Locked",
+  "unlockHint": "Complete the previous lesson to unlock this one.",
+  "progress": "{{completed}}/{{total}} lessons",
+  "need": "need {{accuracy}}%",
+  "best": "best {{accuracy}}% / {{wpm}} WPM",
+  "systemIme": "System IME lessons",
+  "history": "Completed history",
+  "historyEmpty": "No completed lessons yet.",
+  "drawer": {
+    "method": "Method",
+    "level": "Level",
+    "requiredAccuracy": "Required accuracy",
+    "exercises": "Exercises",
+    "timeLimit": "Time limit",
+    "instructions": "Instructions:",
+    "startLesson": "Start lesson"
+  }
+}

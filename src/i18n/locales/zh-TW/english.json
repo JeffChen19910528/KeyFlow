@@ -1,0 +1,18 @@
+{
+  "intro": "涵蓋字母、單字、句子、段落與計時測驗，並提供即時回饋與指法引導。",
+  "fingerGuide": {
+    "title": "指法引導",
+    "description": "按鍵邊框的顏色代表負責按該鍵的手指。請將兩隻食指放在 F 與 J 的凸點上。",
+    "fingers": {
+      "Left pinky": "左手小指",
+      "Left ring": "左手無名指",
+      "Left middle": "左手中指",
+      "Left index": "左手食指",
+      "Right index": "右手食指",
+      "Right middle": "右手中指",
+      "Right ring": "右手無名指",
+      "Right pinky": "右手小指",
+      "Thumbs": "雙手拇指"
+    }
+  }
+}

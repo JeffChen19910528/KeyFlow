@@ -1,0 +1,28 @@
+{
+  "intro": "Learn the Taiwan Zhuyin (Bopomofo) keyboard. Practice with the built-in simulated mapping, or with your own system IME.",
+  "sim": {
+    "title": "Simulated practice uses KeyFlow's built-in mapping — no system IME is required.",
+    "description": "Press the physical key that carries each Zhuyin symbol on the Taiwan layout. Space types the first tone."
+  },
+  "ime": {
+    "title": "System IME behavior depends on your operating system and IME configuration",
+    "description": "Install and enable a Traditional Chinese (Zhuyin) input method in your OS, then switch to it while the practice box is focused. KeyFlow compares the committed text with the target; it cannot read the IME's candidate window."
+  },
+  "ref": {
+    "title": "Taiwan Zhuyin keyboard",
+    "tabMap": "Keyboard mapping",
+    "tabSymbols": "Symbols",
+    "initials": "Initials 聲母",
+    "medials": "Medials 介音",
+    "finals": "Finals 韻母",
+    "tones": "Tones 聲調 (hover for names)",
+    "firstToneNote": "The first tone is typed with the Space bar and is normally not written.",
+    "toneNames": {
+      "first": "First tone (Space)",
+      "second": "Second tone",
+      "third": "Third tone",
+      "fourth": "Fourth tone",
+      "neutral": "Neutral tone"
+    }
+  }
+}

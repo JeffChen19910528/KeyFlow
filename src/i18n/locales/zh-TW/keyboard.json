@@ -1,0 +1,47 @@
+{
+  "title": "即時鍵盤監控",
+  "subtitle": "即時查看實體按鍵（KeyboardEvent.code）與邏輯按鍵（KeyboardEvent.key）。",
+  "start": "開始監控",
+  "stop": "停止監控",
+  "clear": "清除紀錄",
+  "status": { "monitoring": "監控中", "stopped": "已停止" },
+  "panel": {
+    "idleHint": "請先按「開始監控」，再於此區域按下按鍵。",
+    "activeHint": "請在此區域取得焦點後按下任意按鍵（必要時請先點擊此區域）。"
+  },
+  "current": {
+    "title": "目前按鍵",
+    "physical": "實體按鍵（code）",
+    "logical": "邏輯按鍵（key）",
+    "modifiers": "目前按住的修飾鍵",
+    "modifierDown": "已按下的修飾鍵",
+    "held": "按住中的按鍵"
+  },
+  "text": {
+    "title": "文字輸入與輸入法組字",
+    "description": "送出的文字會與實體按鍵事件分開追蹤。請在此使用作業系統輸入法，以查看組字事件。",
+    "placeholderActive": "請在此輸入或組字…",
+    "placeholderIdle": "請先開始監控，才會記錄文字事件",
+    "composing": "組字中：{{text}}",
+    "notComposing": "未在組字",
+    "committed": "已送出：",
+    "passwordNote": "密碼欄位絕不會被監控：",
+    "passwordPlaceholder": "監控器會忽略此欄位"
+  },
+  "history": {
+    "title": "按鍵事件紀錄（{{count}}）",
+    "empty": "尚無按鍵事件",
+    "type": "類型",
+    "mods": "修飾鍵"
+  },
+  "textEvents": {
+    "title": "文字／組字事件（{{count}}）",
+    "empty": "尚無文字事件",
+    "event": "事件",
+    "data": "資料"
+  },
+  "limitations": {
+    "title": "使用限制",
+    "description": "瀏覽器只會在本頁面取得焦點時回報按鍵。部分快速鍵（例如 Alt+Tab、Windows 鍵組合、Ctrl+W）由作業系統或瀏覽器保留，可能無法傳到頁面。輸入法組字期間，keydown 事件會回報 key 為「Process」，code 也可能不可靠。"
+  }
+}

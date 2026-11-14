@@ -1,0 +1,47 @@
+{
+  "title": "Live Keyboard Monitor",
+  "subtitle": "See physical keys (KeyboardEvent.code) and logical keys (KeyboardEvent.key) in real time.",
+  "start": "Start monitoring",
+  "stop": "Stop monitoring",
+  "clear": "Clear history",
+  "status": { "monitoring": "Monitoring", "stopped": "Stopped" },
+  "panel": {
+    "idleHint": "Press Start, then press keys in this panel.",
+    "activeHint": "Press any key while this panel is focused (click it if needed)."
+  },
+  "current": {
+    "title": "Current key",
+    "physical": "Physical (code)",
+    "logical": "Logical (key)",
+    "modifiers": "Modifiers held",
+    "modifierDown": "Modifier keys down",
+    "held": "Keys held"
+  },
+  "text": {
+    "title": "Text input & IME composition",
+    "description": "Committed text is tracked separately from physical key events. Use an OS IME here to see composition events.",
+    "placeholderActive": "Type or compose text here…",
+    "placeholderIdle": "Start monitoring to log text events",
+    "composing": "Composing: {{text}}",
+    "notComposing": "Not composing",
+    "committed": "Committed:",
+    "passwordNote": "Password fields are never observed:",
+    "passwordPlaceholder": "Ignored by the monitor"
+  },
+  "history": {
+    "title": "Key event history ({{count}})",
+    "empty": "No key events yet",
+    "type": "Type",
+    "mods": "Mods"
+  },
+  "textEvents": {
+    "title": "Text / composition events ({{count}})",
+    "empty": "No text events yet",
+    "event": "Event",
+    "data": "Data"
+  },
+  "limitations": {
+    "title": "Limitations",
+    "description": "Browsers only report keys while this page has focus. Some shortcuts (e.g. Alt+Tab, Win key combos, Ctrl+W) are reserved by the OS or browser and may never reach the page. During IME composition, keydown events report key 'Process' and code may be unreliable."
+  }
+}

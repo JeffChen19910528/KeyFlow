@@ -1,0 +1,29 @@
+{
+  "title": "Settings",
+  "subtitle": "Preferences are saved locally and survive page refreshes.",
+  "preferences": {
+    "title": "Preferences",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "showKeyboard": "Show on-screen keyboard during practice",
+    "fingerGuide": "Show finger-position guidance",
+    "dailyGoal": "Daily goal:",
+    "minutes": "minutes"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose the interface language. The change applies immediately and is remembered on this device."
+  },
+  "data": {
+    "title": "Your data",
+    "description_one": "{{count}} practice session stored locally in this browser (IndexedDB). Nothing is uploaded.",
+    "description_other": "{{count}} practice sessions stored locally in this browser (IndexedDB). Nothing is uploaded.",
+    "reset": "Reset all data",
+    "confirmTitle": "Erase all practice data?",
+    "confirmDescription": "This deletes history, lesson progress and preferences (your language choice is kept). It cannot be undone.",
+    "confirmOk": "Erase everything",
+    "cancel": "Cancel",
+    "success": "All local data has been erased."
+  }
+}

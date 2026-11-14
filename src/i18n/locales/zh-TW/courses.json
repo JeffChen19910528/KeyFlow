@@ -1,0 +1,24 @@
+{
+  "title": "學習課程",
+  "subtitle": "每種輸入法都有初級到高級的課程。達到課程的準確率要求即可解鎖下一堂課。",
+  "details": "詳細資訊",
+  "start": "開始",
+  "practiceAgain": "再次練習",
+  "locked": "尚未解鎖",
+  "unlockHint": "完成上一堂課程即可解鎖本課程。",
+  "progress": "已完成 {{completed}} / {{total}} 堂課",
+  "need": "需達 {{accuracy}}%",
+  "best": "最佳成績 {{accuracy}}%／{{wpm}} WPM",
+  "systemIme": "系統輸入法課程",
+  "history": "已完成紀錄",
+  "historyEmpty": "尚未完成任何課程。",
+  "drawer": {
+    "method": "輸入法",
+    "level": "難度",
+    "requiredAccuracy": "通過準確率",
+    "exercises": "題數",
+    "timeLimit": "時間限制",
+    "instructions": "練習說明：",
+    "startLesson": "開始課程"
+  }
+}

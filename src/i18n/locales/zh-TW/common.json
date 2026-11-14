@@ -1,0 +1,85 @@
+{
+  "app": { "name": "KeyFlow" },
+  "nav": {
+    "dashboard": "儀表板",
+    "monitor": "鍵盤監控",
+    "english": "英文打字",
+    "zhuyin": "注音輸入",
+    "pinyin": "拼音輸入",
+    "courses": "學習課程",
+    "analytics": "學習分析",
+    "settings": "系統設定"
+  },
+  "theme": { "dark": "深色", "toggle": "切換深色主題" },
+  "language": { "label": "語言" },
+  "method": {
+    "english": "英文打字",
+    "zhuyin": "繁體中文注音輸入",
+    "pinyin": "簡體中文拼音輸入"
+  },
+  "level": { "beginner": "初級", "intermediate": "中級", "advanced": "高級" },
+  "loading": "正在載入您的資料…",
+  "storageError": { "title": "本機儲存發生問題" },
+  "units": {
+    "minutes": "{{value}} 分鐘",
+    "seconds": "{{value}} 秒",
+    "minShort": "分鐘",
+    "secShort": "秒"
+  },
+  "wpm": "WPM",
+  "accuracy": "準確率",
+  "aria": { "keyboard": "鍵盤視覺化圖示" },
+  "privacy": {
+    "title": "隱私權聲明",
+    "monitoringScope": "鍵盤監控只會在 KeyFlow 內、且本頁面取得焦點時進行。",
+    "noOtherApps": "KeyFlow 無法監控其他桌面應用程式，也無法監控您電腦的其他部分。",
+    "noServer": "按鍵內容絕不會傳送到任何外部伺服器，本應用程式沒有後端。",
+    "localData": "練習資料僅儲存在您瀏覽器的本機資料庫（IndexedDB），並可在「系統設定」中清除。",
+    "excluded": "密碼欄位及無關的表單輸入不會被監控。",
+    "stopAnytime": "您可以隨時停止監控。"
+  },
+  "errorBoundary": {
+    "title": "發生了一些問題",
+    "message": "KeyFlow 遇到未預期的錯誤，您已儲存的練習資料不受影響。",
+    "reload": "重新載入頁面"
+  },
+  "practice": {
+    "lessons": "課程列表",
+    "selectPrompt": "請選擇一堂課程開始練習。",
+    "startLesson": "開始課程",
+    "instructionsLabel": "練習說明：",
+    "requiredAccuracy": "通過準確率：",
+    "exerciseCount_other": "共 {{count}} 題",
+    "timeLimit": "時間限制 {{seconds}} 秒",
+    "reference": "參考資料與鍵盤指引",
+    "simulatedMode": "模擬練習",
+    "imeMode": "系統輸入法練習",
+    "exerciseProgress": "{{title}} ・ 第 {{current}} / {{total}} 題",
+    "timeLeft": "剩餘時間",
+    "startHint": "請點擊此處並開始輸入，第一個按鍵會啟動計時。",
+    "correctHint": "按 Backspace 可更正上一個字元。",
+    "next": "下一個：",
+    "keyLabel": "按鍵",
+    "space": "空白鍵",
+    "targetText": "目標文字",
+    "imeTitle": "系統輸入法練習",
+    "imeDescription": "請切換到作業系統的中文輸入法，輸入讀音、選擇候選字並送出。KeyFlow 只能看到組字中的內容與最後送出的文字，無法讀取輸入法的候選字視窗。",
+    "imePlaceholder": "請在此使用輸入法輸入，送出後即會比對（按 Enter 可送出）…",
+    "imeAria": "輸入法練習輸入框",
+    "composing": "組字中：{{text}}",
+    "idle": "閒置",
+    "mismatch": "送出的「{{got}}」與目標「{{target}}」不符，請再試一次",
+    "result": {
+      "passTitle": "課程完成！",
+      "failTitle": "還差一點點",
+      "passSubtitle": "您已達到要求的 {{accuracy}}% 準確率。",
+      "failSubtitle": "本課程需要 {{accuracy}}% 的準確率。請再試一次，並在標示的按鍵上放慢速度。",
+      "retry": "再試一次",
+      "nextLesson": "下一堂課",
+      "back": "返回課程列表",
+      "time": "時間",
+      "keystrokes": "按鍵次數",
+      "keysToPractice": "需要加強的按鍵"
+    }
+  }
+}

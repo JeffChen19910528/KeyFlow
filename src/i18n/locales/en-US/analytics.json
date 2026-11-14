@@ -1,0 +1,24 @@
+{
+  "title": "Analytics",
+  "subtitle": "Statistics computed from your completed practice sessions, stored locally on this device.",
+  "empty": "No practice history yet. Complete a lesson and your statistics will appear here.",
+  "noData": "No data yet",
+  "stats": {
+    "totalTime": "Total practice time",
+    "completed": "Completed lessons",
+    "avgWpm": "Average WPM",
+    "avgAccuracy": "Average accuracy"
+  },
+  "charts": {
+    "daily": "Daily practice time (min)",
+    "speed": "Typing speed history (WPM)",
+    "accuracy": "Accuracy history (%)",
+    "errors": "Most frequent incorrect keys"
+  },
+  "series": { "minutes": "Minutes", "wpm": "WPM", "accuracy": "Accuracy (%)", "count": "Mistakes" },
+  "axes": { "date": "Date", "session": "Session", "key": "Key" },
+  "progress": {
+    "title": "Learning progress by input method",
+    "lessons": "{{name}} — {{completed}}/{{total}} lessons"
+  }
+}

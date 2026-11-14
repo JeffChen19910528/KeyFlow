@@ -1,0 +1,86 @@
+{
+  "app": { "name": "KeyFlow" },
+  "nav": {
+    "dashboard": "Dashboard",
+    "monitor": "Keyboard Monitor",
+    "english": "English Typing",
+    "zhuyin": "Zhuyin (繁體)",
+    "pinyin": "Pinyin (简体)",
+    "courses": "Courses",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "theme": { "dark": "Dark", "toggle": "Toggle dark theme" },
+  "language": { "label": "Language" },
+  "method": {
+    "english": "English Typing",
+    "zhuyin": "Traditional Chinese Zhuyin",
+    "pinyin": "Simplified Chinese Pinyin"
+  },
+  "level": { "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced" },
+  "loading": "Loading your data…",
+  "storageError": { "title": "Local storage problem" },
+  "units": {
+    "minutes": "{{value}} min",
+    "seconds": "{{value}} s",
+    "minShort": "min",
+    "secShort": "s"
+  },
+  "wpm": "WPM",
+  "accuracy": "Accuracy",
+  "aria": { "keyboard": "Keyboard visualization" },
+  "privacy": {
+    "title": "Privacy notice",
+    "monitoringScope": "Keyboard monitoring only happens inside KeyFlow, while this page is focused.",
+    "noOtherApps": "KeyFlow cannot monitor other desktop applications or the rest of your system.",
+    "noServer": "Keystrokes are never sent to any external server — there is no backend.",
+    "localData": "Practice data is stored locally in your browser (IndexedDB) and can be erased in Settings.",
+    "excluded": "Password fields and unrelated form inputs are excluded from monitoring.",
+    "stopAnytime": "You can stop monitoring at any time."
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "message": "KeyFlow hit an unexpected error. Your saved practice data is not affected.",
+    "reload": "Reload page"
+  },
+  "practice": {
+    "lessons": "Lessons",
+    "selectPrompt": "Select a lesson to begin.",
+    "startLesson": "Start lesson",
+    "instructionsLabel": "Instructions:",
+    "requiredAccuracy": "Required accuracy:",
+    "exerciseCount_one": "{{count}} exercise",
+    "exerciseCount_other": "{{count}} exercises",
+    "timeLimit": "{{seconds}}s time limit",
+    "reference": "Reference & keyboard guide",
+    "simulatedMode": "Simulated practice",
+    "imeMode": "System IME practice",
+    "exerciseProgress": "{{title}} · exercise {{current}}/{{total}}",
+    "timeLeft": "Time left",
+    "startHint": "Click here and start typing — the timer starts with your first key.",
+    "correctHint": "Backspace corrects the last character.",
+    "next": "Next:",
+    "keyLabel": "key",
+    "space": "Space",
+    "targetText": "Target text",
+    "imeTitle": "System IME practice",
+    "imeDescription": "Switch to your operating system's Chinese IME, type the reading, choose the candidate and commit it. KeyFlow only sees the composition string and the committed text — never the IME's candidate window.",
+    "imePlaceholder": "Type with your IME here, then commit (Enter submits)…",
+    "imeAria": "IME practice input",
+    "composing": "Composing: {{text}}",
+    "idle": "Idle",
+    "mismatch": "Committed “{{got}}” ≠ target “{{target}}” — try again",
+    "result": {
+      "passTitle": "Lesson complete!",
+      "failTitle": "Not quite there yet",
+      "passSubtitle": "You reached the required {{accuracy}}% accuracy.",
+      "failSubtitle": "This lesson requires {{accuracy}}% accuracy. Try again and slow down on the highlighted keys.",
+      "retry": "Try again",
+      "nextLesson": "Next lesson",
+      "back": "Back to lessons",
+      "time": "Time",
+      "keystrokes": "Keystrokes",
+      "keysToPractice": "Keys to practice"
+    }
+  }
+}

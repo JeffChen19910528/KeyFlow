@@ -1,0 +1,175 @@
+{
+  "prompts": {
+    "zy-b4-1": "Second tone",
+    "zy-b4-2": "Third tone",
+    "zy-b4-3": "Fourth tone",
+    "zy-b4-4": "Neutral tone",
+    "zy-b4-5": "First tone (Space)",
+    "py-b3-1": "mā",
+    "py-b3-2": "má",
+    "py-b3-3": "mǎ",
+    "py-b3-4": "mà",
+    "py-b3-5": "ma (neutral)",
+    "py-i3-1": "键盘 keyboard",
+    "py-i3-2": "电脑 computer",
+    "py-i3-3": "学校 school",
+    "py-i3-4": "老师 teacher",
+    "py-i3-5": "女 woman",
+    "py-b2-6": "ü (type v)"
+  },
+  "en-b1": {
+    "title": "Home Row: Left & Right",
+    "description": "Rest your fingers on A S D F and J K L ;",
+    "instructions": "Keep index fingers on the F and J bumps. Type each line without looking at the keyboard."
+  },
+  "en-b2": {
+    "title": "Home Row Words",
+    "description": "Real words from the home row keys",
+    "instructions": "Use the finger shown on the keyboard guide for each key."
+  },
+  "en-b3": {
+    "title": "Top Row: Q to P",
+    "description": "Reach up from the home row",
+    "instructions": "Return fingers to the home row after each reach."
+  },
+  "en-b4": {
+    "title": "Bottom Row: Z to M",
+    "description": "Reach down from the home row",
+    "instructions": "Keep wrists level and relaxed."
+  },
+  "en-i1": {
+    "title": "Common Words",
+    "description": "High-frequency English words",
+    "instructions": "Aim for a steady rhythm rather than raw speed."
+  },
+  "en-i2": {
+    "title": "Short Sentences",
+    "description": "Capitals and punctuation",
+    "instructions": "Use the opposite-hand Shift key for capital letters."
+  },
+  "en-i3": {
+    "title": "Numbers & Symbols",
+    "description": "The number row and common punctuation",
+    "instructions": "Keep your hands anchored and stretch only the finger you need."
+  },
+  "en-a1": {
+    "title": "Paragraph Practice",
+    "description": "Sustained typing across a full paragraph",
+    "instructions": "Keep going through small mistakes; accuracy matters more than speed."
+  },
+  "en-a2": {
+    "title": "Tricky Combinations",
+    "description": "Difficult letter pairs and long words",
+    "instructions": "Slow down on awkward pairs, then build speed."
+  },
+  "en-a3": {
+    "title": "60-Second Timed Test",
+    "description": "Type as much as you can in one minute",
+    "instructions": "The test ends when time is up or the text is finished."
+  },
+  "zy-b1": {
+    "title": "Initials ㄅ–ㄇ",
+    "description": "Learn the first row of initials on the number and home rows",
+    "instructions": "Look at the Taiwan Zhuyin keyboard and press the key that carries the symbol shown."
+  },
+  "zy-b2": {
+    "title": "Initials ㄉ–ㄌ",
+    "description": "Dental initials",
+    "instructions": "Each symbol has one fixed key. Say the sound as you type."
+  },
+  "zy-b3": {
+    "title": "Medials & Finals",
+    "description": "ㄧ ㄨ ㄩ and ㄚ ㄛ ㄜ ㄝ",
+    "instructions": "The medials ㄧㄨㄩ sit between an initial and a final."
+  },
+  "zy-b4": {
+    "title": "Tone Marks",
+    "description": "Space = first tone; ˊ ˇ ˋ ˙",
+    "instructions": "Tones are typed after the syllable. The first tone is the Space bar and is usually not shown in text."
+  },
+  "zy-i1": {
+    "title": "Syllable Combinations",
+    "description": "Initial + medial/final + tone",
+    "instructions": "Type the complete syllable in order: initial, medial, final, tone."
+  },
+  "zy-i2": {
+    "title": "Everyday Vocabulary",
+    "description": "Common two-character words",
+    "instructions": "Type each syllable with its tone."
+  },
+  "zy-i3": {
+    "title": "Non-standard Finals",
+    "description": "ㄓㄔㄕㄖ and ㄗㄘㄙ syllables",
+    "instructions": "Syllables like ㄓ, ㄔ, ㄕ take no medial or final."
+  },
+  "zy-a1": {
+    "title": "Short Phrases",
+    "description": "Three- and four-character phrases",
+    "instructions": "Keep a steady rhythm; tones are part of the answer."
+  },
+  "zy-a2": {
+    "title": "Sentence Practice",
+    "description": "Complete sentences in Zhuyin",
+    "instructions": "Take your time, accuracy matters."
+  },
+  "zy-ime-1": {
+    "title": "IME: Single Characters",
+    "description": "Use your OS Traditional Chinese (Zhuyin) IME",
+    "instructions": "Switch to a Traditional Chinese Zhuyin IME, type the reading, choose the character, and commit."
+  },
+  "zy-ime-2": {
+    "title": "IME: Words & Sentences",
+    "description": "Commit whole words and sentences",
+    "instructions": "Type the Zhuyin for each word using your IME and commit the candidate text."
+  },
+  "py-b1": {
+    "title": "Initials",
+    "description": "b p m f d t n l g k h",
+    "instructions": "Type the initial shown. Pinyin uses the same letters as the English keyboard."
+  },
+  "py-b2": {
+    "title": "Simple Finals",
+    "description": "a o e i u ü",
+    "instructions": "Type the ü final with the letter v on a standard keyboard."
+  },
+  "py-b3": {
+    "title": "Four Tones & Neutral",
+    "description": "mā má mǎ mà ma",
+    "instructions": "After the syllable, type the tone number 1–4 (5 for neutral)."
+  },
+  "py-i1": {
+    "title": "Compound Finals",
+    "description": "ia ie iao uo uai ui",
+    "instructions": "Compound finals combine two or three vowels. Tone marks go on a, e, or the last vowel."
+  },
+  "py-i2": {
+    "title": "Syllable Practice",
+    "description": "Two-syllable words",
+    "instructions": "Type each syllable with its tone number; spaces are optional."
+  },
+  "py-i3": {
+    "title": "Vocabulary",
+    "description": "Everyday Simplified Chinese vocabulary",
+    "instructions": "Type the pinyin for each word."
+  },
+  "py-a1": {
+    "title": "Short Phrases",
+    "description": "Three- and four-syllable phrases",
+    "instructions": "Stay accurate on tones."
+  },
+  "py-a2": {
+    "title": "Sentence Practice",
+    "description": "Full sentences in pinyin",
+    "instructions": "Type the whole sentence without spaces."
+  },
+  "py-ime-1": {
+    "title": "IME: Single Characters",
+    "description": "Use your OS Simplified Chinese (Pinyin) IME",
+    "instructions": "Type the pinyin, choose the character with your IME (usually a number key or Space), and commit."
+  },
+  "py-ime-2": {
+    "title": "IME: Words & Sentences",
+    "description": "Commit whole words and sentences",
+    "instructions": "Candidate selection differs between IMEs; only the committed text is compared."
+  }
+}

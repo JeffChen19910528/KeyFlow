@@ -1,0 +1,22 @@
+{
+  "title": "歡迎使用 KeyFlow",
+  "subtitle": "您的多語言打字學院：英文、注音與拼音。",
+  "stats": {
+    "practiceTime": "練習時間",
+    "lessonsCompleted": "已完成課程",
+    "avgWpm": "平均 WPM",
+    "avgAccuracy": "平均準確率"
+  },
+  "continue": {
+    "title": "繼續學習",
+    "start": "開始",
+    "allDone": "全部完成",
+    "allDoneDesc": "您已完成所有課程。"
+  },
+  "goal": { "title": "今日目標", "progress": "{{done}} / {{goal}} 分鐘", "openMonitor": "開啟即時鍵盤監控 →" },
+  "recent": {
+    "title": "最近的練習",
+    "empty": "尚無練習紀錄，開始一堂課程後即可在此查看。",
+    "practice": "練習"
+  }
+}

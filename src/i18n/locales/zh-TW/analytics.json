@@ -1,0 +1,24 @@
+{
+  "title": "學習分析",
+  "subtitle": "根據您已完成的練習計算而成，資料僅儲存在這台裝置上。",
+  "empty": "尚無練習紀錄。完成一堂課程後，統計資料就會顯示在這裡。",
+  "noData": "目前沒有資料",
+  "stats": {
+    "totalTime": "總練習時間",
+    "completed": "已完成課程",
+    "avgWpm": "平均 WPM",
+    "avgAccuracy": "平均準確率"
+  },
+  "charts": {
+    "daily": "每日練習時間（分鐘）",
+    "speed": "打字速度紀錄（WPM）",
+    "accuracy": "準確率紀錄（%）",
+    "errors": "最常按錯的按鍵"
+  },
+  "series": { "minutes": "分鐘", "wpm": "WPM", "accuracy": "準確率（%）", "count": "錯誤次數" },
+  "axes": { "date": "日期", "session": "練習次序", "key": "按鍵" },
+  "progress": {
+    "title": "各輸入法的學習進度",
+    "lessons": "{{name}}：已完成 {{completed}} / {{total}} 堂課"
+  }
+}

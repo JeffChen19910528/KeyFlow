@@ -1,0 +1,33 @@
+{
+  "intro": "Learn Hanyu Pinyin. Practice with simulated tone-number entry, or with your own system IME.",
+  "sim": {
+    "title": "Simulated practice uses KeyFlow's built-in mapping — no system IME is required.",
+    "description": "Type the pinyin letters followed by a tone number (1–4, or 5 for neutral). Use v for ü."
+  },
+  "ime": {
+    "title": "System IME behavior depends on your operating system and IME configuration",
+    "description": "Install and enable a Simplified Chinese (Pinyin) input method in your OS, then switch to it while the practice box is focused. KeyFlow compares the committed text with the target; it cannot read the IME's candidate window."
+  },
+  "ref": {
+    "title": "Hanyu Pinyin guide",
+    "tabInitials": "Initials & finals",
+    "initials": "Initials",
+    "finals": "Finals",
+    "compound": "Compound finals",
+    "tabTones": "Tones",
+    "tabKeyboard": "Keyboard guidance",
+    "toneNames": {
+      "1": "First tone (high level)",
+      "2": "Second tone (rising)",
+      "3": "Third tone (dip)",
+      "4": "Fourth tone (falling)",
+      "5": "Neutral tone (light)"
+    },
+    "guide": {
+      "qwerty": "Pinyin uses the normal English QWERTY layout — letters are typed as they are written.",
+      "umlaut": "ü is typed as v (e.g. nǚ → nv3). After j, q, x, y the ü is written as u.",
+      "toneNumbers": "In simulated practice, add a tone number 1–4 after the syllable (5 for neutral): ni3hao3 → nǐhǎo.",
+      "realIme": "In real IMEs the tone is usually not typed; you pick a candidate with a number key or Space. Candidate selection differs between IMEs."
+    }
+  }
+}

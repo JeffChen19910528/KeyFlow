@@ -1,0 +1,22 @@
+{
+  "title": "Welcome to KeyFlow",
+  "subtitle": "Your multilingual typing academy — English, Zhuyin and Pinyin.",
+  "stats": {
+    "practiceTime": "Practice time",
+    "lessonsCompleted": "Lessons completed",
+    "avgWpm": "Average WPM",
+    "avgAccuracy": "Average accuracy"
+  },
+  "continue": {
+    "title": "Continue learning",
+    "start": "Start",
+    "allDone": "All done",
+    "allDoneDesc": "You have completed every lesson."
+  },
+  "goal": { "title": "Today's goal", "progress": "{{done}}/{{goal}} min", "openMonitor": "Open the live keyboard monitor →" },
+  "recent": {
+    "title": "Recent sessions",
+    "empty": "No practice yet — start a lesson to see your history here.",
+    "practice": "Practice"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "系統設定",
+  "subtitle": "偏好設定會儲存在本機，重新整理頁面後仍會保留。",
+  "preferences": {
+    "title": "偏好設定",
+    "theme": "主題",
+    "light": "淺色",
+    "dark": "深色",
+    "showKeyboard": "練習時顯示螢幕鍵盤",
+    "fingerGuide": "顯示指法位置引導",
+    "dailyGoal": "每日目標：",
+    "minutes": "分鐘"
+  },
+  "language": {
+    "title": "語言",
+    "description": "選擇介面語言。變更會立即生效，並記錄在這台裝置上。"
+  },
+  "data": {
+    "title": "您的資料",
+    "description_other": "此瀏覽器的本機資料庫（IndexedDB）中儲存了 {{count}} 筆練習紀錄，不會上傳任何資料。",
+    "reset": "重設所有資料",
+    "confirmTitle": "要清除所有練習資料嗎？",
+    "confirmDescription": "這會刪除練習紀錄、課程進度與偏好設定（語言選擇會保留），且無法復原。",
+    "confirmOk": "全部清除",
+    "cancel": "取消",
+    "success": "已清除所有本機資料。"
+  }
+}
