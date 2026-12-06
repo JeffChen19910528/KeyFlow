@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type Dispatch, type KeyboardEvent as RKeyboardEvent, type SetStateAction } from 'react'
 import type { Exercise, Method } from '../../engine/types'
-import { backspace, typeChar, type SessionState } from '../../engine/session'
+import { backspace, charsOf, cpLength, typeChar, type SessionState } from '../../engine/session'
 import { charFromKey } from '../../engine/inputMethod'
 import type { PressedKeys } from './usePressedKeys'
 
@@ -34,8 +34,8 @@ export function useSimulatedInput({ method, exercises, session, setSession, keys
     if (!ch) return
     e.preventDefault()
     if (e.repeat) return // duplicate prevention: ignore auto-repeat
-    const target = Array.from(exercises[Math.min(session.index, exercises.length - 1)].target)
-    if (ch !== target[Array.from(session.typed).length]) flashWrong(e.code)
+    const target = charsOf(exercises[Math.min(session.index, exercises.length - 1)].target)
+    if (ch !== target[cpLength(session.typed)]) flashWrong(e.code)
     setSession((p) => typeChar(p, exercises, ch))
   }
 

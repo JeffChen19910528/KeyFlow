@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Card, Empty, Progress, Statistic } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -24,7 +25,7 @@ export function Analytics() {
   const progress = useApp((s) => s.progress)
   const { t } = useTranslation()
   const f = useFormat()
-  const a = computeAnalytics(sessions, progress, LESSON_IDS)
+  const a = useMemo(() => computeAnalytics(sessions, progress, LESSON_IDS), [sessions, progress])
   const xLabel = (value: string) => ({ value, position: 'insideBottom' as const, offset: -10 })
 
   return (

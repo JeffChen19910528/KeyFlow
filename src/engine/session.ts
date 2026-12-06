@@ -20,6 +20,25 @@ export function createSession(): SessionState {
   }
 }
 
+/** Code-point split of exercise targets, cached: typeChar runs on every keystroke and targets never change. */
+const CHARS_CACHE = new Map<string, string[]>()
+export function charsOf(text: string): string[] {
+  let chars = CHARS_CACHE.get(text)
+  if (!chars) {
+    if (CHARS_CACHE.size >= 512) CHARS_CACHE.clear()
+    chars = Array.from(text)
+    CHARS_CACHE.set(text, chars)
+  }
+  return chars
+}
+
+/** Number of code points, without allocating an array. */
+export function cpLength(text: string): number {
+  let n = 0
+  for (const _ of text) n++ // eslint-disable-line @typescript-eslint/no-unused-vars
+  return n
+}
+
 function advance(s: SessionState, exercises: Exercise[], now: number): SessionState {
   const next = s.index + 1
   if (next >= exercises.length) return { ...s, typed: '', index: s.index, finished: true, endedAt: now }
@@ -29,8 +48,9 @@ function advance(s: SessionState, exercises: Exercise[], now: number): SessionSt
 /** Simulated practice: one typed symbol/char at a time. */
 export function typeChar(s: SessionState, exercises: Exercise[], ch: string, now = Date.now()): SessionState {
   if (s.finished) return s
-  const target = Array.from(exercises[s.index].target)
-  const expected = target[Array.from(s.typed).length]
+  const target = charsOf(exercises[s.index].target)
+  const typedLen = cpLength(s.typed)
+  const expected = target[typedLen]
   const ok = ch === expected
   const errors = ok ? s.errors : { ...s.errors, [expected]: (s.errors[expected] ?? 0) + 1 }
   const typed = s.typed + ch
@@ -43,7 +63,7 @@ export function typeChar(s: SessionState, exercises: Exercise[], ch: string, now
     startedAt: s.startedAt ?? now,
     lastMismatch: null,
   }
-  if (Array.from(typed).length >= target.length) return advance(base, exercises, now)
+  if (typedLen + 1 >= target.length) return advance(base, exercises, now)
   return base
 }
 
@@ -55,9 +75,7 @@ export function finishSession(s: SessionState, now = Date.now()): SessionState {
 
 export function backspace(s: SessionState): SessionState {
   if (s.finished || !s.typed) return s
-  const chars = Array.from(s.typed)
-  chars.pop()
-  return { ...s, typed: chars.join('') }
+  return { ...s, typed: Array.from(s.typed).slice(0, -1).join('') }
 }
 
 /**
@@ -66,7 +84,7 @@ export function backspace(s: SessionState): SessionState {
  */
 export function submitCommitted(s: SessionState, exercises: Exercise[], committed: string, now = Date.now()): SessionState {
   if (s.finished) return s
-  const target = Array.from(exercises[s.index].target)
+  const target = charsOf(exercises[s.index].target)
   const got = Array.from(committed)
   let correct = 0
   const errors = { ...s.errors }

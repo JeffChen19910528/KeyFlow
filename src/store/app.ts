@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { SessionResult } from '../engine/types'
 import { normalizeLanguage } from '../i18n/languages'
-import { DEFAULT_PREFS, type LessonProgress, type Preferences } from '../domain/models'
+import { DEFAULT_PREFS, MAX_SESSIONS, type LessonProgress, type Preferences } from '../domain/models'
 import { dexieStorage, type AppStorage } from './storage'
 
 export interface AppState {
@@ -54,7 +54,11 @@ export function createAppStore(storage: AppStorage) {
     recordSession: async (r) => {
       try {
         await storage.saveSession(r)
-        set({ ...(await refresh()), error: null })
+        // Incremental update: only the (lesson-count-sized) progress table is re-read; the session list is
+        // extended in memory instead of reloading the whole history from IndexedDB after every session.
+        const progress = await storage.getProgress()
+        const sessions = insertSorted(get().sessions, r)
+        set({ sessions: sessions.length > MAX_SESSIONS ? sessions.slice(-MAX_SESSIONS) : sessions, progress, error: null })
       } catch (e) {
         set({ error: message(e, 'Failed to save session') })
       }
@@ -68,6 +72,15 @@ export function createAppStore(storage: AppStorage) {
       set({ prefs: { ...DEFAULT_PREFS, language }, sessions: [], progress: [], error: null })
     },
   }))
+}
+
+/** Insert keeping startedAt order. Sessions normally arrive in order, so this is O(1) amortized plus the copy. */
+function insertSorted(list: SessionResult[], r: SessionResult): SessionResult[] {
+  const last = list[list.length - 1]
+  if (!last || last.startedAt <= r.startedAt) return [...list, r]
+  let i = list.length
+  while (i > 0 && list[i - 1].startedAt > r.startedAt) i--
+  return [...list.slice(0, i), r, ...list.slice(i)]
 }
 
 export const useApp = createAppStore(dexieStorage)

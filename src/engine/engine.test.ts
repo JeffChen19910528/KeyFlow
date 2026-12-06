@@ -185,3 +185,16 @@ describe('practice session', () => {
     expect(s.correct).toBe(3)
   })
 })
+
+describe('session engine scale', () => {
+  it('handles a long exercise in linear time and keeps results identical', () => {
+    const text = 'ab'.repeat(5000)
+    const ex = [{ id: 'long', target: text }] as Exercise[]
+    let s = createSession()
+    const t = performance.now()
+    for (const ch of text) s = typeChar(s, ex, ch, 1)
+    expect(performance.now() - t).toBeLessThan(2000)
+    expect(s.finished).toBe(true)
+    expect(s.correct).toBe(text.length)
+  })
+})

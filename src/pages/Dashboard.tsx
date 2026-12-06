@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, Card, Empty, List, Progress, Statistic, Tag } from 'antd'
 import { useTranslation } from 'react-i18next'
@@ -17,11 +18,16 @@ export function Dashboard() {
   const f = useFormat()
   const lt = useLessonText()
   const navigate = useNavigate()
-  const a = computeAnalytics(sessions, progress, LESSON_IDS)
-  const done = completedSet(progress)
+  const a = useMemo(() => computeAnalytics(sessions, progress, LESSON_IDS), [sessions, progress])
+  const done = useMemo(() => completedSet(progress), [progress])
 
-  const today = new Date().toDateString()
-  const todayMin = sessions.filter((s) => new Date(s.startedAt).toDateString() === today).reduce((x, s) => x + s.durationMs, 0) / 60000
+  // Sessions are sorted by startedAt, so walk back from the newest and stop at the first one before today.
+  const todayMin = useMemo(() => {
+    const startOfDay = new Date().setHours(0, 0, 0, 0)
+    let ms = 0
+    for (let i = sessions.length - 1; i >= 0 && sessions[i].startedAt >= startOfDay; i--) ms += sessions[i].durationMs
+    return ms / 60000
+  }, [sessions])
   const goalPct = Math.min(100, Math.round((todayMin / prefs.dailyGoalMin) * 100))
 
   // next lesson to continue per method

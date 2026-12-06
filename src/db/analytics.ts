@@ -23,6 +23,9 @@ const dayKey = (t: number) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
+/** Charts stop being readable (and get slow to render) past a few hundred points; keep the most recent ones. */
+export const MAX_CHART_POINTS = 200
+
 const round1 = (n: number) => Math.round(n * 10) / 10
 
 /** All numbers derive from real stored sessions; nothing is generated. */
@@ -34,28 +37,42 @@ export function computeAnalytics(sessions: SessionResult[], progress: LessonProg
     return { method, completed, total: list.length, percent: Math.round((completed / list.length) * 100) }
   })
 
-  const scored = sessions.filter((s) => s.totalTyped > 0)
-  const totalMs = sessions.reduce((a, s) => a + s.durationMs, 0)
-  const avg = (f: (s: SessionResult) => number) => (scored.length ? round1(scored.reduce((a, s) => a + f(s), 0) / scored.length) : 0)
-
+  // One pass over the sessions (O(n)) for every aggregate.
+  let totalMs = 0
+  let scoredCount = 0
+  let wpmSum = 0
+  let accSum = 0
   const byDay = new Map<string, number>()
-  sessions.forEach((s) => byDay.set(dayKey(s.startedAt), (byDay.get(dayKey(s.startedAt)) ?? 0) + s.durationMs))
-  const daily = [...byDay.entries()].sort().map(([date, ms]) => ({ date, minutes: round1(ms / 60000) }))
-
-  const errs: Record<string, number> = {}
-  sessions.forEach((s) => Object.entries(s.errors).forEach(([k, c]) => (errs[k] = (errs[k] ?? 0) + c)))
-  const topErrors = Object.entries(errs).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([key, count]) => ({ key, count }))
+  const errs = new Map<string, number>()
+  const scored: SessionResult[] = []
+  for (const s of sessions) {
+    totalMs += s.durationMs
+    const day = dayKey(s.startedAt)
+    byDay.set(day, (byDay.get(day) ?? 0) + s.durationMs)
+    for (const k in s.errors) errs.set(k, (errs.get(k) ?? 0) + s.errors[k])
+    if (s.totalTyped > 0) {
+      scoredCount++
+      wpmSum += s.wpm
+      accSum += s.accuracy
+      scored.push(s)
+    }
+  }
+  const avg = (sum: number) => (scoredCount ? round1(sum / scoredCount) : 0)
+  const daily = [...byDay.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).slice(-MAX_CHART_POINTS).map(([date, ms]) => ({ date, minutes: round1(ms / 60000) }))
+  const topErrors = [...errs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([key, count]) => ({ key, count }))
+  const firstShown = Math.max(0, scored.length - MAX_CHART_POINTS)
+  const recent = scored.slice(firstShown)
 
   return {
     empty: sessions.length === 0,
     totalMinutes: round1(totalMs / 60000),
     sessions: sessions.length,
     completedLessons: completedIds.size,
-    avgWpm: avg((s) => s.wpm),
-    avgAccuracy: avg((s) => s.accuracy),
+    avgWpm: avg(wpmSum),
+    avgAccuracy: avg(accSum),
     daily,
-    speed: scored.map((s, i) => ({ n: i + 1, label: `#${i + 1}`, wpm: s.wpm })),
-    accuracy: scored.map((s, i) => ({ n: i + 1, label: `#${i + 1}`, accuracy: s.accuracy })),
+    speed: recent.map((s, i) => ({ n: firstShown + i + 1, label: `#${firstShown + i + 1}`, wpm: s.wpm })),
+    accuracy: recent.map((s, i) => ({ n: firstShown + i + 1, label: `#${firstShown + i + 1}`, accuracy: s.accuracy })),
     topErrors,
     progressByMethod,
   }

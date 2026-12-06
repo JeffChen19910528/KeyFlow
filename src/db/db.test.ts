@@ -61,3 +61,43 @@ describe('analytics', () => {
     expect(a.progressByMethod.find((p) => p.method === 'english')?.completed).toBe(1)
   })
 })
+
+describe('retention and shared progress rule', () => {
+  it('nextProgress folds a result into progress', async () => {
+    const { nextProgress } = await import('../domain/models')
+    const r = { lessonId: 'x', method: 'english', mode: 'simulated', startedAt: 1, durationMs: 1, wpm: 30, accuracy: 90, totalTyped: 1, correctChars: 1, errors: {}, passed: true } as const
+    const a = nextProgress(undefined, r, 100)
+    expect(a).toMatchObject({ attempts: 1, completed: true, completedAt: 100, bestWpm: 30 })
+    expect(nextProgress(a, { ...r, wpm: 10, passed: false }, 200)).toMatchObject({ attempts: 2, completed: true, completedAt: 100, bestWpm: 30, lastPracticedAt: 200 })
+  })
+
+  it('keeps at most MAX_SESSIONS rows, dropping the oldest', async () => {
+    const { MAX_SESSIONS } = await import('../domain/models')
+    const base = { lessonId: null, method: 'english', mode: 'simulated', durationMs: 1, wpm: 1, accuracy: 100, totalTyped: 1, correctChars: 1, errors: {}, passed: false } as const
+    await db.sessions.clear()
+    await db.sessions.bulkAdd(Array.from({ length: MAX_SESSIONS }, (_, i) => ({ ...base, startedAt: i + 1 })))
+    await saveSession({ ...base, startedAt: MAX_SESSIONS + 1 })
+    expect(await db.sessions.count()).toBe(MAX_SESSIONS)
+    const all = await getSessions()
+    expect(all[0].startedAt).toBe(2)
+    expect(all[all.length - 1].startedAt).toBe(MAX_SESSIONS + 1)
+    await db.sessions.clear()
+  })
+})
+
+describe('analytics scale', () => {
+  it('stays exact for stats but bounds chart series on a large history', async () => {
+    const { MAX_CHART_POINTS } = await import('./analytics')
+    const N = 20000
+    const sessions = Array.from({ length: N }, (_, i) => mk({ startedAt: 1_700_000_000_000 + i * 3_600_000, wpm: 40, accuracy: 90 }))
+    const t = performance.now()
+    const a = computeAnalytics(sessions, [], LESSON_IDS)
+    const ms = performance.now() - t
+    expect(a.sessions).toBe(N)
+    expect(a.avgWpm).toBe(40)
+    expect(a.speed).toHaveLength(MAX_CHART_POINTS)
+    expect(a.speed[a.speed.length - 1].n).toBe(N)
+    expect(a.daily.length).toBeLessThanOrEqual(MAX_CHART_POINTS)
+    expect(ms).toBeLessThan(1000)
+  })
+})

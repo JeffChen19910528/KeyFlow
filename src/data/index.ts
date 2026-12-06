@@ -30,22 +30,30 @@ export const ALL_LESSONS: Lesson[] = [
   ...ENGLISH_LESSONS, ...ZHUYIN_LESSONS, ...PINYIN_LESSONS, ...ZHUYIN_IME_LESSONS, ...PINYIN_IME_LESSONS,
 ]
 
+// Indexes built once at load: every lookup below is O(1) instead of scanning the lesson lists on each render.
+const LESSON_BY_ID = new Map<string, Lesson>(ALL_LESSONS.map((l) => [l.id, l]))
+/** For path lessons only: the id of the lesson that must be completed first (null for the first lesson). */
+const PREREQUISITE = new Map<string, string | null>(
+  METHODS.flatMap((m) => PATH_LESSONS[m].map((l, i) => [l.id, i === 0 ? null : PATH_LESSONS[m][i - 1].id] as const)),
+)
+const BY_LEVEL = new Map<string, Lesson[]>(
+  METHODS.flatMap((m) => LEVELS.map((lv) => [`${m}:${lv}`, PATH_LESSONS[m].filter((l) => l.level === lv)] as const)),
+)
+
 export function getLesson(id: string): Lesson | undefined {
-  return ALL_LESSONS.find((l) => l.id === id)
+  return LESSON_BY_ID.get(id)
 }
 
 export function isPathLesson(id: string): boolean {
-  return METHODS.some((m) => PATH_LESSONS[m].some((l) => l.id === id))
+  return PREREQUISITE.has(id)
 }
 
 /** A path lesson is unlocked when it is first, or the previous one is completed. */
 export function isUnlocked(lesson: Lesson, completed: Set<string>): boolean {
-  if (!isPathLesson(lesson.id)) return true
-  const list = PATH_LESSONS[lesson.method]
-  const i = list.findIndex((l) => l.id === lesson.id)
-  return i <= 0 || completed.has(list[i - 1].id)
+  const prerequisite = PREREQUISITE.get(lesson.id)
+  return prerequisite === undefined || prerequisite === null || completed.has(prerequisite)
 }
 
 export function lessonsByLevel(method: Method, level: Level): Lesson[] {
-  return PATH_LESSONS[method].filter((l) => l.level === level)
+  return BY_LEVEL.get(`${method}:${level}`) ?? []
 }

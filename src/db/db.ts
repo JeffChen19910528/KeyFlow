@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import type { SessionResult } from '../engine/types'
-import { DEFAULT_PREFS, sanitizePrefs, type LessonProgress, type Preferences } from '../domain/models'
+import { DEFAULT_PREFS, MAX_SESSIONS, nextProgress, sanitizePrefs, type LessonProgress, type Preferences } from '../domain/models'
 
 // Re-exported so existing imports of these from the storage layer keep working.
 export { DEFAULT_PREFS }
@@ -33,17 +33,11 @@ export async function saveSession(result: SessionResult): Promise<number> {
   return db.transaction('rw', db.sessions, db.progress, async () => {
     const id = await db.sessions.add({ ...result })
     if (result.lessonId) {
-      const prev = await db.progress.get(result.lessonId)
-      await db.progress.put({
-        lessonId: result.lessonId,
-        completed: (prev?.completed ?? false) || result.passed,
-        attempts: (prev?.attempts ?? 0) + 1,
-        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, result.accuracy),
-        bestWpm: Math.max(prev?.bestWpm ?? 0, result.wpm),
-        completedAt: prev?.completedAt ?? (result.passed ? Date.now() : null),
-        lastPracticedAt: Date.now(),
-      })
+      await db.progress.put(nextProgress(await db.progress.get(result.lessonId), result))
     }
+    // Keep history bounded: drop the oldest rows beyond the cap (index range delete, O(excess + log n)).
+    const excess = (await db.sessions.count()) - MAX_SESSIONS
+    if (excess > 0) await db.sessions.bulkDelete(await db.sessions.orderBy('startedAt').limit(excess).primaryKeys())
     return id as number
   })
 }
