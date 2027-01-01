@@ -7,30 +7,30 @@ import { Reference } from '../components/Reference'
 import { LessonList } from './method/LessonList'
 import { LessonDetail } from './method/LessonDetail'
 import { ModeBanner } from './method/ModeBanner'
-import { IME_LESSONS, PATH_LESSONS, isUnlocked } from '../data'
+import { hasSystemIme, isUnlocked, lessonsFor } from '../data'
+import { readLessonParams } from './lessonRoute'
 import type { Lesson, Method, PracticeMode } from '../engine/types'
-import { completedSet, useApp } from '../store/app'
+import { useCompletedLessons } from '../store/useCompletedLessons'
 
 /** Practice page for one input method; owns only navigation state (which lesson / mode / running). */
 export function MethodPage({ method }: { method: Method }) {
   const { t } = useTranslation()
   const [params, setParams] = useSearchParams()
-  const progress = useApp((s) => s.progress)
-  const completed = completedSet(progress)
-  const hasIme = method !== 'english'
+  const completed = useCompletedLessons()
+  const route = readLessonParams(params, method)
 
-  const [mode, setMode] = useState<PracticeMode>(params.get('mode') === 'ime' && hasIme ? 'ime' : 'simulated')
-  const [started, setStarted] = useState(params.get('start') === '1')
+  const [mode, setMode] = useState<PracticeMode>(route.mode)
+  const [started, setStarted] = useState(route.started)
   const [runKey, setRunKey] = useState(0)
 
-  const lessons: Lesson[] = mode === 'ime' && hasIme ? IME_LESSONS[method as 'zhuyin' | 'pinyin'] : PATH_LESSONS[method]
-  const lesson = lessons.find((l) => l.id === params.get('lesson')) ?? null
+  const lessons = lessonsFor(method, mode)
+  const lesson = lessons.find((l) => l.id === route.lessonId) ?? null
   const next = lesson ? lessons.slice(lessons.indexOf(lesson) + 1).find((l) => isUnlocked(l, completed)) : undefined
 
   // Switching method via the sidebar keeps the component mounted: reset local state.
   useEffect(() => {
-    setStarted(params.get('start') === '1')
-    setMode(params.get('mode') === 'ime' && hasIme ? 'ime' : 'simulated')
+    setStarted(route.started)
+    setMode(route.mode)
     setRunKey(0)
   }, [method]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -53,7 +53,7 @@ export function MethodPage({ method }: { method: Method }) {
       <h2 className="kf-page-title">{t(`common:method.${method}`)}</h2>
       <div className="kf-sub-title">{t(`${method}:intro`)}</div>
 
-      {method !== 'english' && <ModeBanner method={method} mode={mode} onChange={changeMode} />}
+      {hasSystemIme(method) && <ModeBanner method={method} mode={mode} onChange={changeMode} />}
 
       <div className="kf-grid kf-split">
         <LessonList lessons={lessons} selectedId={lesson?.id} completed={completed} onSelect={select} />

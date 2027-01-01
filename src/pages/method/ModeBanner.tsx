@@ -1,9 +1,9 @@
 import { Alert, Segmented, Space } from 'antd'
 import { useTranslation } from 'react-i18next'
-import type { Method, PracticeMode } from '../../engine/types'
+import type { ImeMethod, PracticeMode } from '../../engine/types'
 
 interface Props {
-  method: Exclude<Method, 'english'>
+  method: ImeMethod
   mode: PracticeMode
   onChange: (mode: PracticeMode) => void
 }

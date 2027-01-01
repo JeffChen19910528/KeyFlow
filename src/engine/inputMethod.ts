@@ -3,14 +3,30 @@ import { ZHUYIN_MAP, symbolToCode } from './zhuyin'
 
 /**
  * Per-method knowledge of how a physical key maps to the character a practice exercise expects.
- * Keeping it here means the UI never branches on `method === 'zhuyin'` to interpret keystrokes.
+ * Each method is one entry in INPUT_METHODS, so neither the UI nor the helpers below branch on the method name.
  */
 export interface KeyLike {
   code: string
   key: string
 }
 
-const SHIFTED_SYMBOLS = '!#$():?"<>{}|~@%^&*_+'
+export interface InputMethod {
+  /** The character a keystroke contributes to an exercise, or undefined if the key is ignored. */
+  charFromKey(e: KeyLike): string | undefined
+  /** Physical key codes to press for `ch`; empty if the method cannot produce it. */
+  keyCodes(ch: string): string[]
+  /** Alternate key-cap labels for the on-screen keyboard. */
+  overlay?: Record<string, string>
+  /** Whether the next-key hint should also name the physical key. */
+  showKeyName: boolean
+}
+
+const SHIFTED_SYMBOLS = new Set('!#$():?"<>{}|~@%^&*_+')
+
+const SYMBOL_CODES: Record<string, string> = {
+  ';': 'Semicolon', ':': 'Semicolon', ',': 'Comma', '.': 'Period', '/': 'Slash', '?': 'Slash',
+  '-': 'Minus', '(': 'Digit9', ')': 'Digit0', '!': 'Digit1', '#': 'Digit3', '$': 'Digit4', "'": 'Quote',
+}
 
 /** Map a typed US-QWERTY character to its physical key code. */
 export function charToCode(ch: string): string | undefined {
@@ -18,37 +34,38 @@ export function charToCode(ch: string): string | undefined {
   const lower = ch.toLowerCase()
   if (/[a-z]/.test(lower)) return 'Key' + lower.toUpperCase()
   if (/[0-9]/.test(ch)) return 'Digit' + ch
-  const sym: Record<string, string> = {
-    ';': 'Semicolon', ':': 'Semicolon', ',': 'Comma', '.': 'Period', '/': 'Slash', '?': 'Slash',
-    '-': 'Minus', '(': 'Digit9', ')': 'Digit0', '!': 'Digit1', '#': 'Digit3', '$': 'Digit4', "'": 'Quote',
-  }
-  return sym[ch]
+  return SYMBOL_CODES[ch]
 }
 
-/** The character a keystroke contributes to an exercise, or undefined if the key is ignored. */
-export function charFromKey(method: Method, e: KeyLike): string | undefined {
-  switch (method) {
-    case 'zhuyin':
-      return ZHUYIN_MAP[e.code] // physical position, independent of the active keyboard layout
-    case 'pinyin': {
-      if (e.key.length !== 1 || e.key === ' ') return undefined // pinyin targets contain no spaces
-      return e.key.toLowerCase()
-    }
-    default:
-      return e.key.length === 1 ? e.key : undefined
-  }
+const single = (code: string | undefined): string[] => (code ? [code] : [])
+
+export const INPUT_METHODS: Record<Method, InputMethod> = {
+  english: {
+    charFromKey: (e) => (e.key.length === 1 ? e.key : undefined),
+    keyCodes: (ch) => {
+      const codes = single(charToCode(ch))
+      if (codes.length && (ch !== ch.toLowerCase() || SHIFTED_SYMBOLS.has(ch))) codes.push('ShiftLeft')
+      return codes
+    },
+    showKeyName: false,
+  },
+  zhuyin: {
+    charFromKey: (e) => ZHUYIN_MAP[e.code], // physical position, independent of the active keyboard layout
+    keyCodes: (ch) => single(symbolToCode(ch)),
+    overlay: ZHUYIN_MAP,
+    showKeyName: true,
+  },
+  pinyin: {
+    // pinyin targets contain no spaces
+    charFromKey: (e) => (e.key.length === 1 && e.key !== ' ' ? e.key.toLowerCase() : undefined),
+    keyCodes: (ch) => single(charToCode(ch)),
+    showKeyName: false,
+  },
 }
+
+export const charFromKey = (method: Method, e: KeyLike) => INPUT_METHODS[method].charFromKey(e)
 
 /** Physical key codes the learner should press to produce `ch` (used to highlight the keyboard). */
-export function nextKeyCodes(method: Method, ch: string | undefined): string[] {
-  if (!ch) return []
-  const code = method === 'zhuyin' ? symbolToCode(ch) : charToCode(ch)
-  if (!code) return []
-  const needsShift = method === 'english' && (ch !== ch.toLowerCase() || SHIFTED_SYMBOLS.includes(ch))
-  return needsShift ? [code, 'ShiftLeft'] : [code]
-}
+export const nextKeyCodes = (method: Method, ch: string | undefined): string[] => (ch ? INPUT_METHODS[method].keyCodes(ch) : [])
 
-/** Alternate key-cap labels shown on the on-screen keyboard for a method. */
-export function keyOverlay(method: Method): Record<string, string> | undefined {
-  return method === 'zhuyin' ? ZHUYIN_MAP : undefined
-}
+export const keyOverlay = (method: Method) => INPUT_METHODS[method].overlay

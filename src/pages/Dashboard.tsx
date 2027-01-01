@@ -5,21 +5,23 @@ import { useTranslation } from 'react-i18next'
 import { PrivacyNotice } from '../components/PrivacyNotice'
 import { useFormat } from '../i18n/format'
 import { useLessonText } from '../i18n/useLesson'
-import { useApp, completedSet } from '../store/app'
+import { useApp } from '../store/app'
+import { useCompletedLessons } from '../store/useCompletedLessons'
+import { SessionListItem } from '../components/SessionListItem'
+import { lessonPath } from './lessonRoute'
 import { computeAnalytics } from '../db/analytics'
-import { LESSON_IDS, PATH_LESSONS, getLesson, isUnlocked } from '../data'
-import type { Method } from '../engine/types'
+import { LESSON_IDS, METHODS, PATH_LESSONS, getLesson, isUnlocked } from '../data'
 
 export function Dashboard() {
   const sessions = useApp((s) => s.sessions)
   const progress = useApp((s) => s.progress)
+  const done = useCompletedLessons()
   const prefs = useApp((s) => s.prefs)
   const { t } = useTranslation()
   const f = useFormat()
   const lt = useLessonText()
   const navigate = useNavigate()
   const a = useMemo(() => computeAnalytics(sessions, progress, LESSON_IDS), [sessions, progress])
-  const done = useMemo(() => completedSet(progress), [progress])
 
   // Sessions are sorted by startedAt, so walk back from the newest and stop at the first one before today.
   const todayMin = useMemo(() => {
@@ -31,7 +33,7 @@ export function Dashboard() {
   const goalPct = Math.min(100, Math.round((todayMin / prefs.dailyGoalMin) * 100))
 
   // next lesson to continue per method
-  const upNext = (['english', 'zhuyin', 'pinyin'] as Method[]).map((m) => ({
+  const upNext = METHODS.map((m) => ({
     method: m,
     lesson: PATH_LESSONS[m].find((l) => !done.has(l.id) && isUnlocked(l, done)),
   }))
@@ -56,7 +58,7 @@ export function Dashboard() {
               <List.Item
                 actions={[
                   lesson ? (
-                    <Button key="go" type="primary" onClick={() => navigate(`/${method}?lesson=${lesson.id}&start=1`)} data-testid={`continue-${method}`}>{t('dashboard:continue.start')}</Button>
+                    <Button key="go" type="primary" onClick={() => navigate(lessonPath(lesson))} data-testid={`continue-${method}`}>{t('dashboard:continue.start')}</Button>
                   ) : <Tag key="d" color="success">{t('dashboard:continue.allDone')}</Tag>,
                 ]}
               >
@@ -79,17 +81,13 @@ export function Dashboard() {
           <Empty description={t('dashboard:recent.empty')} />
         ) : (
           <List
-            dataSource={[...sessions].reverse().slice(0, 5)}
-            renderItem={(s) => (
-              <List.Item>
-                <List.Item.Meta
-                  title={(() => { const l = getLesson(s.lessonId ?? ''); return l ? lt.title(l) : t('dashboard:recent.practice') })()}
-                  description={`${f.dateTime(s.startedAt)} · ${t(`common:method.${s.method}`)}`}
-                />
-                <Tag>{f.number(s.wpm)} {t('common:wpm')}</Tag>
-                <Tag color={s.passed ? 'success' : 'warning'}>{f.number(s.accuracy)}%</Tag>
-              </List.Item>
-            )}
+            dataSource={sessions.slice(-5).reverse()} // only the five newest are copied
+            renderItem={(s) => {
+              const lesson = getLesson(s.lessonId ?? '')
+              return (
+                <SessionListItem session={s} title={lesson ? lt.title(lesson) : t('dashboard:recent.practice')} accuracyColor={s.passed ? 'success' : 'warning'} />
+              )
+            }}
           />
         )}
       </Card>

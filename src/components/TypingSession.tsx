@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import { Space } from 'antd'
 import { Keyboard } from './Keyboard'
 import { ResultPanel } from './ResultPanel'
@@ -10,13 +10,14 @@ import { useSessionClock } from './session/useSessionClock'
 import { useSessionResult } from './session/useSessionResult'
 import { useSimulatedInput } from './session/useSimulatedInput'
 import { useImeInput } from './session/useImeInput'
+import { usePracticeSession } from './session/usePracticeSession'
 import { useApp } from '../store/app'
 import { useLessonText } from '../i18n/useLesson'
-import type { Lesson, PracticeMode } from '../engine/types'
-import { createSession, finishSession } from '../engine/session'
+import type { Lesson, PracticeMode, SessionResult } from '../engine/types'
+import { charsOf, cpLength } from '../engine/session'
 import { compareText } from '../engine/validation'
 import { calcAccuracy, calcWpm } from '../engine/scoring'
-import { keyOverlay, nextKeyCodes } from '../engine/inputMethod'
+import { INPUT_METHODS, nextKeyCodes } from '../engine/inputMethod'
 
 interface Props {
   lesson: Lesson
@@ -36,26 +37,30 @@ export function TypingSession({ lesson, mode, onExit, onRetry, onNext }: Props) 
   const recordSession = useApp((s) => s.recordSession)
   const lt = useLessonText()
 
-  const [session, setSession] = useState(createSession)
   const keys = usePressedKeys()
   const { method, exercises } = lesson
-  const exercise = exercises[Math.min(session.index, exercises.length - 1)]
+  const practice = usePracticeSession(exercises)
+  const { session, exercise, actions } = practice
 
-  const endSession = useCallback((endAt: number) => setSession((p) => finishSession(p, endAt)), [])
-  const now = useSessionClock(session.startedAt, session.finished, lesson.timeLimitSec, endSession)
-  const result = useSessionResult(session, lesson, mode, (r) => void recordSession(r))
-  const simulated = useSimulatedInput({ method, exercises, session, setSession, keys })
-  const ime = useImeInput({ exercises, session, setSession, keys })
+  const now = useSessionClock(session.startedAt, session.finished, lesson.timeLimitSec, actions.finish)
+  const saveResult = useCallback((r: SessionResult) => void recordSession(r), [recordSession])
+  const result = useSessionResult(session, lesson, mode, saveResult)
+  const simulated = useSimulatedInput(method, practice, keys)
+  const ime = useImeInput(practice, keys)
 
   useEffect(() => {
     ;(mode === 'ime' ? ime.inputRef.current : simulated.areaRef.current)?.focus()
   }, [mode, ime.inputRef, simulated.areaRef])
 
-  const targetChars = useMemo(() => Array.from(exercise.target), [exercise.target])
-  const cursor = Array.from(session.typed).length
+  const targetChars = charsOf(exercise.target)
+  const cursor = cpLength(session.typed)
   const states = useMemo(() => compareText(exercise.target, mode === 'ime' ? '' : session.typed), [exercise.target, mode, session.typed])
   const nextChar = targetChars[cursor]
-  const nextCodes = mode === 'simulated' && !session.finished ? nextKeyCodes(method, nextChar) : []
+  // Stable array identity between clock ticks, so the memoized keyboard does not re-render for them.
+  const nextCodes = useMemo(
+    () => (mode === 'simulated' && !session.finished ? nextKeyCodes(method, nextChar) : []),
+    [mode, session.finished, method, nextChar],
+  )
 
   if (result) return <ResultPanel lesson={lesson} result={result} onRetry={onRetry} onNext={onNext} onExit={onExit} />
 
@@ -85,7 +90,7 @@ export function TypingSession({ lesson, mode, onExit, onRetry, onNext }: Props) 
           states={states}
           cursor={cursor}
           started={session.startedAt !== null}
-          next={nextCodes.length && prefs.showFingerGuide ? { char: nextChar, code: nextCodes[0], showKeyName: method === 'zhuyin' } : undefined}
+          next={nextCodes.length && prefs.showFingerGuide ? { char: nextChar, code: nextCodes[0], showKeyName: INPUT_METHODS[method].showKeyName } : undefined}
         />
       ) : (
         <ImePanel
@@ -103,7 +108,7 @@ export function TypingSession({ lesson, mode, onExit, onRetry, onNext }: Props) 
           pressed={keys.pressed}
           target={nextCodes}
           wrong={simulated.wrong}
-          overlay={keyOverlay(method)}
+          overlay={INPUT_METHODS[method].overlay}
           fingerGuide={prefs.showFingerGuide}
         />
       )}

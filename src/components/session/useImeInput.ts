@@ -1,29 +1,22 @@
 import {
-  useRef, useState, type CompositionEvent, type Dispatch, type FormEvent, type KeyboardEvent as RKeyboardEvent, type SetStateAction,
+  useRef, useState, type CompositionEvent, type FormEvent, type KeyboardEvent as RKeyboardEvent,
 } from 'react'
-import type { Exercise } from '../../engine/types'
-import { submitCommitted, type SessionState } from '../../engine/session'
+import { charsOf } from '../../engine/session'
 import { createImeState, reduceIme } from '../../engine/ime'
 import type { PressedKeys } from './usePressedKeys'
-
-interface Options {
-  exercises: Exercise[]
-  session: SessionState
-  setSession: Dispatch<SetStateAction<SessionState>>
-  keys: PressedKeys
-}
+import type { PracticeSession } from './usePracticeSession'
 
 /**
  * System IME practice: only committed text is compared with the target.
  * compositionend and input can both report the same commit, so identical values are processed once.
  */
-export function useImeInput({ exercises, session, setSession, keys }: Options) {
+export function useImeInput({ session, exercise, actions }: PracticeSession, keys: PressedKeys) {
   const inputRef = useRef<HTMLInputElement>(null)
   const composing = useRef(false)
   const processed = useRef('')
   const [ime, setIme] = useState(createImeState)
 
-  const targetLength = Array.from(exercises[Math.min(session.index, exercises.length - 1)].target).length
+  const targetLength = charsOf(exercise.target).length
 
   const evaluate = (value: string, force: boolean) => {
     if (composing.current || session.finished) return
@@ -31,7 +24,7 @@ export function useImeInput({ exercises, session, setSession, keys }: Options) {
     if (len === 0 || (!force && len < targetLength)) return
     if (processed.current === value) return
     processed.current = value
-    setSession((p) => submitCommitted(p, exercises, value))
+    actions.submit(value)
     setTimeout(() => {
       if (inputRef.current) inputRef.current.value = ''
       processed.current = ''

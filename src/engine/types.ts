@@ -1,4 +1,8 @@
-export type Method = 'english' | 'zhuyin' | 'pinyin'
+/** Single list of input methods, in display order. */
+export const METHODS = ['english', 'zhuyin', 'pinyin'] as const
+export type Method = (typeof METHODS)[number]
+/** Methods that can also be practised through the operating system's IME. */
+export type ImeMethod = Exclude<Method, 'english'>
 export type Level = 'beginner' | 'intermediate' | 'advanced'
 export type PracticeMode = 'simulated' | 'ime'
 

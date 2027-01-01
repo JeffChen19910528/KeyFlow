@@ -16,6 +16,7 @@ import { Settings } from './pages/Settings'
 import { LanguageSelect } from './components/LanguageSelect'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { setLanguage } from './i18n'
+import { METHODS } from './engine/types'
 
 const Analytics = lazy(() => import('./pages/Analytics').then((m) => ({ default: m.Analytics })))
 
@@ -99,9 +100,9 @@ export default function App() {
                     <Routes>
                       <Route path="/" element={<Dashboard />} />
                       <Route path="/monitor" element={<Monitor />} />
-                      <Route path="/english" element={<MethodPage method="english" />} />
-                      <Route path="/zhuyin" element={<MethodPage method="zhuyin" />} />
-                      <Route path="/pinyin" element={<MethodPage method="pinyin" />} />
+                      {METHODS.map((m) => (
+                        <Route key={m} path={`/${m}`} element={<MethodPage method={m} />} />
+                      ))}
                       <Route path="/courses" element={<Courses />} />
                       <Route path="/analytics" element={<Analytics />} />
                       <Route path="/settings" element={<Settings />} />

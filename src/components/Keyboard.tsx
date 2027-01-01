@@ -12,18 +12,26 @@ interface Props {
   fingerGuide?: boolean
 }
 
-function Key({ def, pressed, target, wrong, overlay, fingerGuide }: { def: KeyDef } & Props) {
+interface KeyProps {
+  def: KeyDef
+  isPressed?: boolean
+  isTarget?: boolean
+  isWrong: boolean
+  alt?: string
+  fingerClass?: string
+}
+
+// Memoized on per-key flags: a keystroke re-renders only the keys whose state changed, not the whole board.
+const Key = memo(function Key({ def, isPressed, isTarget, isWrong, alt, fingerClass }: KeyProps) {
   if (def.spacer) return <div className="kf-gap" style={{ width: `calc(var(--u) * ${def.w ?? 1})` }} />
-  const isPressed = pressed?.has(def.code)
   const cls = [
     'kf-key',
     MODIFIER_CODES.has(def.code) ? 'kf-mod' : '',
     isPressed ? 'kf-pressed' : '',
-    target?.includes(def.code) ? 'kf-target' : '',
-    wrong === def.code ? 'kf-wrong' : '',
-    fingerGuide ? FINGER_CLASS_BY_CODE[def.code] ?? '' : '',
+    isTarget ? 'kf-target' : '',
+    isWrong ? 'kf-wrong' : '',
+    fingerClass ?? '',
   ].join(' ')
-  const alt = overlay?.[def.code]
   return (
     <div
       className={cls}
@@ -41,13 +49,21 @@ function Key({ def, pressed, target, wrong, overlay, fingerGuide }: { def: KeyDe
       )}
     </div>
   )
-}
+})
 
-function Row({ keys, ...rest }: { keys: KeyDef[] } & Props) {
+function Row({ keys, pressed, target, wrong, overlay, fingerGuide }: { keys: KeyDef[] } & Props) {
   return (
     <div className="kf-row">
       {keys.map((d, i) => (
-        <Key key={d.spacer ? `s${i}` : d.code} def={d} {...rest} />
+        <Key
+          key={d.spacer ? `s${i}` : d.code}
+          def={d}
+          isPressed={pressed?.has(d.code)}
+          isTarget={target?.includes(d.code)}
+          isWrong={wrong === d.code}
+          alt={overlay?.[d.code]}
+          fingerClass={fingerGuide ? FINGER_CLASS_BY_CODE[d.code] : undefined}
+        />
       ))}
     </div>
   )

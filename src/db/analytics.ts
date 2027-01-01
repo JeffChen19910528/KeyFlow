@@ -1,4 +1,4 @@
-import type { Method, SessionResult } from '../engine/types'
+import { METHODS, type Method, type SessionResult } from '../engine/types'
 import type { LessonProgress } from '../domain/models'
 
 /** Lesson ids per method, injected by the caller so analytics knows nothing about lesson content. */
@@ -31,7 +31,7 @@ const round1 = (n: number) => Math.round(n * 10) / 10
 /** All numbers derive from real stored sessions; nothing is generated. */
 export function computeAnalytics(sessions: SessionResult[], progress: LessonProgress[], catalog: LessonCatalog): Analytics {
   const completedIds = new Set(progress.filter((p) => p.completed).map((p) => p.lessonId))
-  const progressByMethod = (['english', 'zhuyin', 'pinyin'] as Method[]).map((method) => {
+  const progressByMethod = METHODS.map((method) => {
     const list = catalog[method]
     const completed = list.filter((id) => completedIds.has(id)).length
     return { method, completed, total: list.length, percent: Math.round((completed / list.length) * 100) }
